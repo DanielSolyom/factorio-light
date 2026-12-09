@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.12
+Date: 2026-12-09
+  Features:
+    - Inserters and loaders can load the platform hub through connected cargo bays, at any distance along the bay chain. Planetary bays still allow unloading only.
+    - Enabled loading through the existing native inventory proxy by removing its insertion restriction; no runtime script changes.
+  Changes:
+    - Reviewed Factorio updates through 2.1.27. Existing fixed legendary values still match; no stat adjustments were needed.
+  Testing:
+    - Added platform cargo-bay loading, item conservation and disconnection/reconnection checks covering inserters, all four loader tiers and all four directions.
+    - Expanded CI coverage to Factorio 2.1.24, 2.1.25 stable and 2.1.27 experimental. Release testing uses 2.1.25 stable.
+---------------------------------------------------------------------------------------------------
 Version: 1.0.11
 Date: 2026-11-23
   Changes:

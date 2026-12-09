@@ -8,6 +8,9 @@ permissions:
   contents: read
 jobs:
   test:
+    strategy:
+      matrix:
+        factorio: ["2.1.24", "2.1.25", "2.1.27"]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -19,7 +22,7 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Download tested Factorio baseline
         run: |
-          curl -fSL --retry 3 https://factorio.com/get-download/2.1.24/headless/linux64 -o /tmp/factorio.tar.xz
+          curl -fSL --retry 3 https://factorio.com/get-download/${{ matrix.factorio }}/headless/linux64 -o /tmp/factorio.tar.xz
           tar -xJf /tmp/factorio.tar.xz -C /tmp
       - name: Test the release archive
         env:
@@ -28,7 +31,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
-          name: qa-evidence
+          name: qa-evidence-${{ matrix.factorio }}
           path: |
             dist/
             .testrun/**/*.log

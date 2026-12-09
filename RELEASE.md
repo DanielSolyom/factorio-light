@@ -1,21 +1,20 @@
 Less grind. More factory.
 
-Version 1.0.11 aligns all four loader recipes with their corresponding splitters.
-Upgrades use one previous-tier loader in place of the previous-tier splitter.
+Version 1.0.12 lets inserters and loaders load the platform hub through any
+connected cargo bay. Loading and unloading work along an unbroken bay chain
+without a distance limit. Planetary cargo bays remain unloading-only.
 
-- **Yellow:** 4 transport belts, 5 iron plates and 5 electronic circuits. No steel.
-- **Red:** 1 yellow loader, 10 iron gears and 10 electronic circuits.
-- **Blue:** 1 red loader, 10 iron gears, 10 advanced circuits and 80 lubricant.
-- **Green:** 1 blue loader, 15 tungsten plates, 2 processing units and 80 lubricant.
+This enables insertion through the existing native inventory proxy; it adds
+no runtime scripts or scripted item transfers.
 
-Crafting times and allowed crafting machines match the splitters, including
-Vulcanus foundry crafting for green loaders. Recycling returns the matching
-components. Existing placed loaders keep working as before.
+Reviewed Factorio changes since 2.1.24 through 2.1.27. The existing fixed
+legendary values still match, so no stat changes were needed. CI covers
+2.1.24, current stable 2.1.25 and experimental 2.1.27; release archives are
+tested on 2.1.25 stable against unmodified Space Age and legendary references.
 
 Requires Factorio 2.1.24+ within the 2.1 series and Space Age. Intended for new
 games; disable Quality.
 
-This archive is tested in the real Factorio engine against unmodified Space Age
-and legendary-quality references. See the attached QA report and SHA-256.
+See the attached QA report and SHA-256.
 
 [Gameplay details](https://github.com/DanielSolyom/factorio-light/blob/main/PORTAL.md)

@@ -130,12 +130,12 @@ if __name__ == "__main__":
         "--benchmark-ticks", "601", "--benchmark-runs", "1")
     transfers = json.loads((cargo / "data/script-output/cargo-probe.json").read_text())
     assert transfers["hub-out"]["chest"] > 0 and transfers["hub-in"]["hub"] > 0
-    assert transfers["bay-out"]["chest"] > 0 and transfers["bay-in"]["hub"] == 0
+    assert transfers["bay-out"]["chest"] > 0 and transfers["bay-in"]["hub"] > 0
     scenario(cargo, "cargo-unloading", "cargo-unloading.lua")
     output = run(cargo, "cargo-unloading-run", "--benchmark", cargo / "data/saves/cargo-unloading.zip",
                  "--benchmark-ticks", "561", "--benchmark-runs", "1")
     assert "FACTORIO LIGHT CARGO UNLOADING PASSED" in output, output[-4000:]
-    print("PASS: unlimited cargo-bay unloading on planets/platforms, disconnection and reconstruction", flush=True)
+    print("PASS: unlimited cargo-bay unloading, platform loading, disconnection and reconstruction", flush=True)
     # A small prior-version fixture supplies vanilla unloading bays. This tests
     # an actual mod upgrade without relying on a downloaded historical release.
     previous = environment("cargo-migration-before")
@@ -163,6 +163,6 @@ if __name__ == "__main__":
                          "removed-items", "barrel-conservation", "gleba-bootstrap", "loader-recipes-and-recycling", "native-loader-transfer", "loader-placement-and-repair",
                          "platform-chests", "platform-placement-restrictions", "platform-robot-logistics", "platform-fluid-supply", "no-spoilage", "freeplay-configuration", "starter-equipment", "quality-conflict",
                          "equipment-inventories", "combat-mining-research-reference", "food-and-status-effects",
-                         "cargo-bay-unloading", "cargo-bay-migration"]}
+                         "cargo-bay-unloading", "platform-cargo-bay-loading", "cargo-bay-migration"]}
     (ROOT / "dist/qa-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

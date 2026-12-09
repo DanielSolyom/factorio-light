@@ -32,12 +32,13 @@ If that sounds like your kind of Space Age, this mod might be for you too.
   logistic chest types on your platforms: active provider, passive provider,
   storage, buffer and requester. Power the roboports, add logistic robots and
   use chest requests to deliver supplies around your ships.
-- **Unload anywhere along your cargo bays.** Ordinary cargo bays let inserters
+- **Transfer items anywhere along your cargo bays.** Ordinary cargo bays let inserters
   and loaders unload the connected landing pad or platform hub, with no distance
   limit. They retain their storage and cargo pod hatches. The separate landing
   pad unloading bay and its research are gone; existing bays and items convert
   to ordinary cargo bays when updating. Bays must still connect to the pad or
-  hub through an unbroken chain, and allow unloading only.
+  hub through an unbroken chain. On platforms, inserters and loaders can also
+  load items into the hub through the bays. Planetary bays allow unloading only.
 - **Compact loaders.** Four tiers of 1×1 loaders, adapted from Krastorio 2,
   unlock alongside their matching splitters. Each recipe matches its splitter,
   replacing the previous-tier splitter with one previous-tier loader. Yellow

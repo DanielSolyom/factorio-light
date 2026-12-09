@@ -1,4 +1,4 @@
--- Platform hubs retain input/output; cargo bays expose only hub output.
+-- Platform hubs and connected cargo bays expose the hub's input/output.
 script.on_init(function()
   storage.arms, storage.cases = {}, {}
   for i, target in ipairs({"hub", "bay"}) do

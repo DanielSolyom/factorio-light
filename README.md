@@ -18,9 +18,10 @@ A focused Factorio: Space Age mod for more building and less repetition.
   Use logistic robots to move supplies around your ships.
 - Barrel all fluids except steam and fusion plasma,
   including water, thruster fuel and oxidizer for platform-to-platform supply.
-- Unload through ordinary cargo bays on planets and platforms, with no distance
-  limit along a connected bay chain. Cargo bays keep their storage and cargo
-  hatches; the separate unloading bay and its research are merged into them.
+- Load and unload platform hubs through ordinary cargo bays using inserters
+  and loaders, with no distance limit along a connected bay chain. Planetary
+  bays allow unloading only. Cargo bays keep their storage and cargo hatches;
+  the separate unloading bay and its research are merged into them.
 - Four compact Krastorio-style loaders, unlocked alongside their splitters.
   Recipes match the corresponding splitter, using one previous-tier loader
   for upgrades. Yellow needs no steel; green uses a foundry on Vulcanus.
@@ -30,7 +31,8 @@ A focused Factorio: Space Age mod for more building and less repetition.
 
 Requires **Factorio 2.1.24+ and Space Age**, within the 2.1 release family.
 Enable Space Age, Elevated Rails and Recycler; disable Quality.
-Designed for new games with the official content set.
+Designed for new games with the official content set. Legendary values have
+been checked through Factorio 2.1.27; no stat changes were needed for 1.0.12.
 
 [Mod page](https://mods.factorio.com/mod/factorio-light-space-age) ·
 [Releases](https://github.com/DanielSolyom/factorio-light/releases) ·
@@ -49,16 +51,18 @@ python3 scripts/build.py
 FACTORIO_BIN=/path/to/factorio python3 scripts/test.py
 ```
 
-Python 3.11+ and the Factorio 2.1.24 headless package are sufficient. All test
+Python 3.11+ and a supported Factorio 2.1 headless package are sufficient.
+CI covers 2.1.24, 2.1.25 (stable) and 2.1.27 (experimental). All test
 saves, configuration and mods are isolated in `.testrun/`. The real installation
 and saves are never changed. Tests use the release ZIP, an untouched Space Age
 baseline, and a separate legendary-quality reference.
 
 CI checks prototype invariants, technology reachability, recipe inputs,
 legendary stats, equipment, combat, mining, science consumption, platform
-storage and placement restrictions, loader crafting/recycling recipes, loader transfers and real-player loader
-placement in every direction (including existing-loader repair), cargo-bay unloading
-beyond 59 tiles on planets and platforms, disconnection/reconnection, existing-save
+storage and placement restrictions, loader crafting/recycling recipes, loader
+transfers and real-player loader placement in every direction (including
+existing-loader repair), cargo-bay unloading beyond 59 tiles on planets and
+platforms, platform cargo-bay loading, disconnection/reconnection, existing-save
 cargo-bay migration, barrel conservation,
 native platform-to-platform fluid supplies, powered platform roboports and robot
 deliveries through all five logistic chest types, freeplay starter settings and
